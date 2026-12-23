@@ -4,7 +4,7 @@ package_name = 'kadai02'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='0.0.1',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -13,17 +13,14 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='itsuki',
+    maintainer='Yamada Itsuki',
     maintainer_email='itsu0079@gmail.com',
-    description='TODO: Package description',
+    description='ROS 2 package to monitor CPU and memory usage',
     license='BSD-3-Clause',
-    extras_require={
-        'test': [
-            'pytest',
-        ],
-    },
+    tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'monitor_pub = kadai02.monitor_pub:main',
         ],
     },
 )

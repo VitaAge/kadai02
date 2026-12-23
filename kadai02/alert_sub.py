@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Yamada Itsuki
+# SPDX-License-Identifier: BSD-3-Clause
+
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import Float32
+
+
+class AlertSubscriber(Node):
+    def __init__(self):
+        super().__init__('alert_sub')
+        self.create_subscription(Float32, 'cpu_usage', self.cpu_cb, 10)
+
+    def cpu_cb(self, msg):
+        if msg.data >= 80.0:
+            self.get_logger().warn(f'HIGH CPU: {msg.data:.1f}%')
+        else:
+            self.get_logger().info(f'CPU: {msg.data:.1f}%')
+
+
+def main():
+    rclpy.init()
+    node = AlertSubscriber()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()

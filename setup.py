@@ -13,7 +13,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='Yamada Itsuki',
+    maintainer='Yamda Itsuki',
     maintainer_email='itsu0079@gmail.com',
     description='ROS 2 package to monitor CPU and memory usage',
     license='BSD-3-Clause',
@@ -21,6 +21,7 @@ setup(
     entry_points={
         'console_scripts': [
             'monitor_pub = kadai02.monitor_pub:main',
+            'alert_sub = kadai02.alert_sub:main',
         ],
     },
 )

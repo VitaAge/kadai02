@@ -9,18 +9,26 @@ from std_msgs.msg import Float32
 class AlertSubscriber(Node):
     def __init__(self):
         super().__init__('alert_sub')
+        self.declare_parameter('cpu_threshold', 80.0)
+        self.declare_parameter('mem_threshold', 80.0)
         self.create_subscription(Float32, 'cpu_usage', self.cpu_cb, 10)
         self.create_subscription(Float32, 'mem_usage', self.mem_cb, 10)
 
     def cpu_cb(self, msg):
-        if msg.data >= 80.0:
-            self.get_logger().warn(f'HIGH CPU: {msg.data:.1f}%')
+        threshold = self.get_parameter('cpu_threshold').value
+        if msg.data >= threshold:
+            self.get_logger().warn(
+                f'HIGH CPU: {msg.data:.1f}% (threshold: {threshold:.1f}%)'
+            )
         else:
             self.get_logger().info(f'CPU: {msg.data:.1f}%')
 
     def mem_cb(self, msg):
-        if msg.data >= 80.0:
-            self.get_logger().warn(f'HIGH MEM: {msg.data:.1f}%')
+        threshold = self.get_parameter('mem_threshold').value
+        if msg.data >= threshold:
+            self.get_logger().warn(
+                f'HIGH MEM: {msg.data:.1f}% (threshold: {threshold:.1f}%)'
+            )
         else:
             self.get_logger().info(f'MEM: {msg.data:.1f}%')
 

@@ -1,0 +1,22 @@
+#!/bin/bash -xv
+# SPDX-FileCopyrightText: 2026 Yamada Itsuki
+# SPDX-License-Identifier: BSD-3-Clause
+
+dir=~
+[ "$1" != "" ] && dir="$1"
+
+cd $dir/ros2_ws
+colcon build
+source $dir/.bashrc
+
+timeout 10 ros2 launch kadai02 sys_monitor.launch.py > /tmp/kadai02.log
+cat /tmp/kadai02.log | grep -q 'CPU:'
+cat /tmp/kadai02.log | grep -q 'MEM:'
+
+ros2 run kadai02 monitor_pub > /dev/null 2>&1 &
+PUB_PID=$!
+timeout 10 ros2 run kadai02 alert_sub --ros-args -p cpu_threshold:=0.0 -p mem_threshold:=0.0 > /tmp/kadai02_warn.log 2>&1
+kill $PUB_PID || true
+
+cat /tmp/kadai02_warn.log | grep -q 'HIGH CPU:'
+cat /tmp/kadai02_warn.log | grep -q 'HIGH MEM:'

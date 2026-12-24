@@ -1,0 +1,34 @@
+name: test
+on: [push, pull_request]
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-22.04
+    container: osrf/ros:humble-desktop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/kadai02
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y python3-psutil
+
+      - name: Build and Test
+        run: |
+          source /opt/ros/humble/setup.bash
+          cd ros2_ws
+          colcon build
+          source install/setup.bash
+          timeout 10 ros2 launch kadai02 sys_monitor.launch.py > /tmp/kadai02.log
+          cat /tmp/kadai02.log
+          grep -q 'CPU:' /tmp/kadai02.log
+          grep -q 'MEM:' /tmp/kadai02.log
+          ros2 run kadai02 monitor_pub > /dev/null 2>&1 &
+          PUB_PID=$!
+          timeout 10 ros2 run kadai02 alert_sub --ros-args -p cpu_threshold:=0.0 -p mem_threshold:=0.0 > /tmp/kadai02_warn.log 2>&1 || true
+          kill $PUB_PID || true
+          cat /tmp/kadai02_warn.log
+          grep -q 'HIGH CPU:' /tmp/kadai02_warn.log
+          grep -q 'HIGH MEM:' /tmp/kadai02_warn.log

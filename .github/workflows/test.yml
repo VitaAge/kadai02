@@ -17,10 +17,10 @@ jobs:
 
       - name: Build and Test
         run: |
-          source /opt/ros/humble/setup.bash
+          . /opt/ros/humble/setup.bash
           cd ros2_ws
           colcon build
-          source install/setup.bash
+          . install/setup.bash
           timeout 10 ros2 launch kadai02 sys_monitor.launch.py > /tmp/kadai02.log
           cat /tmp/kadai02.log
           grep -q 'CPU:' /tmp/kadai02.log

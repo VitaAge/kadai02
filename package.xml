@@ -4,7 +4,7 @@
   <name>kadai02</name>
   <version>0.0.1</version>
   <description>ROS 2 package to monitor CPU and memory usage</description>
-  <maintainer email="itsu0079@gmail.com" Yamada Itsuki</maintainer>
+  <maintainer email="itsu0079@gmail.com"> Yamada Itsuki</maintainer>
   <license>BSD-3-Clause</license>
 
   <exec_depend>rclpy</exec_depend>

@@ -15,37 +15,6 @@
 $sudo apt update$ sudo apt install -y python3-psutil
 ```
 
-## インストール方法
-
-### 1. ワークスペースの準備とリポジトリのクローン
-ROS 2 のワークスペース（`~/ros2_ws/src`）を作成し、このリポジトリをクローンします。
-
-```bash
-$ mkdir -p ~/ros2_ws/src
-$cd ~/ros2_ws/src$ git clone https://github.com/VitaAge/kadai02.git
-```
-
-### 2. 依存パッケージのインストール
-`rosdep` を使う場合は以下を実行します（上記の `apt install` で済んでいる場合は省略できます）。
-
-```bash
-$cd ~/ros2_ws$ rosdep install --from-paths src --ignore-src -r -y
-```
-
-### 3. ビルドと環境の読み込み
-ワークスペースのルートでビルドし、セットアップスクリプトを読み込みます。
-
-```bash
-$ cd ~/ros2_ws
-$colcon build --packages-select kadai02$ source install/setup.bash
-```
-
-※ 毎回 `source` する手間を省く場合は、以下を実行してください。
-
-```bash
-$ echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
-```
-
 ## ノードとトピック
 
 ### `monitor_pub`

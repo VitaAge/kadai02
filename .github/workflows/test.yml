@@ -20,6 +20,9 @@ jobs:
         shell: bash
         run: |
           source /opt/ros/humble/setup.bash
-          colcon build
+          mkdir -p ~/ros2_ws/src
+          cp -r . ~/ros2_ws/src/kadai02
+          cd ~/ros2_ws
+          colcon build --packages-select kadai02
           source install/setup.bash
-          bash test/test.bash
+          bash -xv src/kadai02/test/test.bash

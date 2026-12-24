@@ -5,7 +5,6 @@
 set -e
 
 source /opt/ros/humble/setup.bash
-colcon build
 source "$(pwd)/install/setup.bash"
 
 timeout 10 ros2 launch kadai02 sys_monitor.launch.py > /tmp/kadai02.log 2>&1 || true

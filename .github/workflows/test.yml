@@ -20,7 +20,7 @@ jobs:
           . /opt/ros/humble/setup.sh
           cd ros2_ws
           colcon build
-          . install/setup.bash
+          . install/setup.sh
           timeout 10 ros2 launch kadai02 sys_monitor.launch.py > /tmp/kadai02.log
           cat /tmp/kadai02.log
           grep -q 'CPU:' /tmp/kadai02.log
